@@ -1,0 +1,15 @@
+services:
+  blog_strapi_api:
+    container_name: blog_strapi_api
+    image: postgres:15
+    restart: always
+    environment:
+      POSTGRES_PASSWORD: 123321
+      POSTGRES_DB: blog-strapi
+      PGDATA: /var/lib/postgresql/data/pgdata
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - '5432:5432'
+volumes:
+  postgres_data:
